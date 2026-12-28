@@ -21,7 +21,7 @@
     font-size: 24px;
     cursor: pointer;
     box-shadow: 0 10px 25px rgba(37, 99, 235, 0.35);
-    z-index: 9998;
+    z-index: 1;
     transition: transform 0.2s ease;
 }
 
@@ -188,7 +188,64 @@
     font-size: 16px;
 }
 
-/* fim do código inserido para webchat */
+/* Remove o comportamento flutuante antigo e faz o botão assumir o card */
+.cb-launcher.cb-launcher--card {
+    position: static;
+    inset: auto;
+    transform: none;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+/* Mantém o card de link (WhatsApp) com aparência limpa de bloco */
+.contact-info-card--link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Garante que o emoji dentro do card siga o tamanho do ícone */
+.cb-launcher--card .cb-launcher-glyph {
+    font-size: inherit;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Deixa o ícone do webchat no padrão do template */
+
+.cb-webchat-icon {
+    background: transparent;
+    color: #ffffff;
+}
+
+.cb-webchat-icon i {
+    color: #ffffff;
+    background: transparent;
+}
+
+/* resolve problema do click no card do webchat não incidir sobre o <button> */
+
+.contact-info-card::before,
+.contact-info-card::after,
+.contact-info-grid::before,
+.contact-info-grid::after {
+    pointer-events: none;
+}
+
+/* início código template original */
 
 /* ============================================
    CSS Variables for Easy Customization
@@ -1000,7 +1057,7 @@ button {
 
 .contact-info-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: var(--spacing-lg);
     margin-bottom: var(--spacing-2xl);
 }
