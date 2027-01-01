@@ -14,36 +14,8 @@
 <body>
 
     <!-- código inserido para o web chatbot abaixo-->
-    <button id="cb-launcher" class="cb-launcher" aria-label="Abrir chat">
-        💬
-    </button>
 
-    <aside id="cb-window" class="cb-window" aria-hidden="true">
-        <header class="cb-header">
-            <div class="cb-title">
-                <span class="cb-status"></span>
-                <div>
-                    <strong>Assistente Virtual</strong>
-                    <small>Online agora</small>
-                </div>
-            </div>
-            <button id="cb-close" class="cb-close" aria-label="Fechar chat">✕</button>
-        </header>
 
-        <main id="cb-messages" class="cb-messages"></main>
-
-        <div id="cb-quick-replies" class="cb-quick-replies">
-            <button type="button" data-msg="Quero saber os preços">Preços</button>
-            <button type="button" data-msg="Falar com suporte">Suporte</button>
-            <button type="button" data-msg="Horário de atendimento">Horários</button>
-        </div>
-
-        <form id="cb-form" class="cb-form">
-            <input id="cb-input" type="text" placeholder="Escreva sua mensagem..." maxlength="500" autocomplete="off"
-                required />
-            <button type="submit" aria-label="Enviar">➤</button>
-        </form>
-    </aside>
 
     <!-- fim do código para chatbot -->
 
@@ -722,7 +694,6 @@
                         <p class="contact-info-text">Atendimento direto e demonstração</p>
                         <span class="contact-info-link">Iniciar conversa</span>
                     </a>
-                    <!--
                     <button id="cb-launcher" type="button" class="contact-info-card cb-launcher cb-launcher--card"
                         aria-label="Abrir chat">
                         <div class="contact-info-icon cb-webchat-icon">
@@ -732,9 +703,47 @@
                         <p class="contact-info-text">Teste o agente direto no navegador</p>
                         <span class="contact-info-link">Abrir chat</span>
                     </button>
-                </div> -->
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- Webchat Section -->
+    <section id="webchat-section" class="webchat-section" hidden>
+        <div class="container">
+            <h2 class="section-title text-center">Converse com nosso Assistente Virtual</h2>
+            <p class="section-subtitle text-center">
+                Estamos prontos para esclarecer suas dúvidas!
+            </p>
+
+            <!-- MANTER AQUI TODO O ASIDE ORIGINAL -->
+            <aside id="cb-window" class="cb-window" aria-hidden="true">
+                <header class="cb-header">
+                    <div class="cb-title">
+                        <span class="cb-status"></span>
+                        <div>
+                            <strong>Assistente Virtual</strong>
+                            <small>Online agora</small>
+                        </div>
+                    </div>
+                    <button id="cb-close" class="cb-close" aria-label="Fechar chat">✕</button>
+                </header>
+
+                <main id="cb-messages" class="cb-messages"></main>
+
+                <div id="cb-quick-replies" class="cb-quick-replies">
+                    <button type="button" data-msg="Quero saber os preços">Preços</button>
+                    <button type="button" data-msg="Falar com suporte">Suporte</button>
+                    <button type="button" data-msg="Horário de atendimento">Horários</button>
+                </div>
+
+                <form id="cb-form" class="cb-form">
+                    <input id="cb-input" type="text" placeholder="Escreva sua mensagem..." maxlength="500"
+                        autocomplete="off" required />
+                    <button type="submit" aria-label="Enviar">➤</button>
+                </form>
+            </aside>
+        </div>
     </section>
 
     <!-- Footer -->

@@ -12,6 +12,7 @@
     const form = document.getElementById("cb-form");
     const input = document.getElementById("cb-input");
     const quickReplies = document.getElementById("cb-quick-replies");
+    const webchatSection = document.getElementById("webchat-section");
 
     const sessionId = localStorage.getItem(SESSION_KEY) || (() => {
         const id = crypto.randomUUID();
@@ -75,14 +76,33 @@
     }
 
     launcher.addEventListener("click", () => {
-        const isOpen = win.classList.toggle("is-open");
-        win.setAttribute("aria-hidden", String(!isOpen));
-        if (isOpen) input.focus();
+        webchatSection.hidden = false;
+
+        win.classList.add("is-open");
+        win.setAttribute("aria-hidden", "false");
+
+        launcher.setAttribute("aria-expanded", "true");
+
+        webchatSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        setTimeout(() => input.focus(), 400);
     });
 
     closeBtn.addEventListener("click", () => {
         win.classList.remove("is-open");
         win.setAttribute("aria-hidden", "true");
+
+        webchatSection.hidden = true;
+
+        launcher.setAttribute("aria-expanded", "false");
+
+        document.getElementById("contato").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
     });
 
     form.addEventListener("submit", (e) => {
